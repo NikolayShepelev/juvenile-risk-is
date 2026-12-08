@@ -1,2 +1,42 @@
-# juvenile-risk-is
-Information system for assessing juvenile deviant behavior risk based on socioeconomic factors
+# Juvenile Risk IS
+Information system for assessing juvenile deviant behavior risk based on socioeconomic factors.
+
+Информационная система оценки риска девиантного поведения несовершеннолетних на основе социально-экономических факторов. Начальная конфигурация проекта для ЛР № 4. Система предназначена для работы с агрегированными показателями по территориям и периодам, а не для индивидуального прогнозирования.
+
+## Рабочая среда (Windows PowerShell)
+
+Требуются Python 3.11 или 3.12, Git, PostgreSQL и VS Code. Из корня проекта:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Copy-Item .env.example .env
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
+```
+
+Если установлен Python 3.11, замените `-3.12` на `-3.11`.
+В браузере: http://127.0.0.1:8000/docs ; проверка запуска: http://127.0.0.1:8000/health .
+
+Для Linux/macOS используйте `python3 -m venv .venv`, `.venv/bin/python` вместо пути Windows и `cp .env.example .env`.
+
+## База данных
+
+Установите PostgreSQL и создайте отдельную локальную БД `juvenile_risk` и пользователя с минимально необходимыми правами. Задайте реальные локальные параметры подключения в `.env`. Для моделирования используется pgAdmin 4 ERD Tool. Приложение на этом этапе содержит только проверочный HTTP-маршрут; соединение с БД, миграции и прикладные модули ещё не реализованы.
+
+## Функциональные модули
+
+- Управление исходными статистическими данными.
+- Подготовка и формирование единого набора показателей.
+- Анализ социально-экономических факторов и оценка уровня риска.
+- Формирование и представление результатов анализа.
+
+Управление доступом предусматривается как общая служебная функция. Реализация модулей относится к последующим этапам.
+
+## Контроль версий
+
+```bash
+git clone https://github.com/NikolayShepelev/juvenile-risk-is.git
+cd juvenile-risk-is
+```
+
+Не добавляйте `.env`, пароли, рабочие данные и выгрузки в репозиторий. Для изменений используйте отдельные ветки, проверку `git diff`, коммиты и слияние в main после проверки.
