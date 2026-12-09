@@ -12,3 +12,7 @@ reports/
 models/
 *.dump
 *.backup
+
+# Lab 5 local database
+*.db
+*.sqlite*
